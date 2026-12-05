@@ -1,0 +1,1573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMEVERSE | Explore Every Era</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --gold:#c49a43;
+ --light:#e8cb87;
+ --dark:#211f19;
+ --paper:#faf9f5;
+ --muted:#777468;
+ --line:#eae4d7;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--paper);
+ color:#25231e;
+ overflow-x:hidden;
+}
+
+button{font:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+nav{
+ height:75px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:#fffffff2;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+}
+
+.brand{
+ font:800 25px 'Playfair Display';
+ letter-spacing:2px;
+}
+
+.brand span{color:var(--gold)}
+
+.links{
+ display:flex;
+ gap:24px;
+ font-size:11px;
+ font-weight:800;
+}
+
+.links a:hover{color:var(--gold)}
+.menu{display:none;border:0;background:none;font-size:25px}
+
+.btn,.nav-cta{
+ border:0;
+ background:var(--gold);
+ color:white;
+ padding:13px 20px;
+ border-radius:4px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+ transition:.3s;
+}
+
+.btn:hover,.nav-cta:hover{
+ background:#98722b;
+ transform:translateY(-3px);
+ box-shadow:0 10px 25px #c49a4340;
+}
+
+.outline{
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--gold);
+ padding:12px 18px;
+ border-radius:4px;
+ font-size:11px;
+ font-weight:800;
+}
+
+.outline:hover{background:var(--gold);color:white}
+
+.hero{
+ min-height:640px;
+ padding:85px 8%;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:45px;
+}
+
+.eyebrow{
+ font-size:10px;
+ letter-spacing:4px;
+ color:var(--gold);
+ font-weight:800;
+ margin-bottom:18px;
+}
+
+.hero h1{
+ font:500 clamp(48px,7vw,85px)/1.05 'Playfair Display';
+ letter-spacing:-2px;
+}
+
+.hero h1 em{color:var(--gold)}
+
+.hero p{
+ max-width:510px;
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+ margin:25px 0 30px;
+}
+
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero-visual{
+ height:430px;
+ position:relative;
+ display:grid;
+ place-items:center;
+}
+
+.hero-photo{
+ width:78%;
+ height:340px;
+ object-fit:cover;
+ border-radius:180px 180px 18px 18px;
+ box-shadow:0 25px 65px #3b2b1230;
+ animation:float 6s ease-in-out infinite;
+ transition:opacity .4s;
+}
+
+.orbit{
+ position:absolute;
+ width:95%;
+ height:82%;
+ border:1px solid #c49a4370;
+ border-radius:50%;
+ animation:spin 28s linear infinite;
+}
+
+.orbit:after{
+ content:"";
+ position:absolute;
+ width:13px;
+ height:13px;
+ background:var(--gold);
+ border-radius:50%;
+ top:15%;
+ left:15%;
+}
+
+.photo-tag{
+ position:absolute;
+ background:white;
+ padding:13px 17px;
+ border-radius:6px;
+ box-shadow:0 12px 35px #0002;
+ font-size:11px;
+ font-weight:800;
+}
+
+.tag-a{top:42px;right:0}
+.tag-b{bottom:43px;left:0}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.section{padding:85px 8%}
+.head{text-align:center;max-width:700px;margin:0 auto 42px}
+.head h2{font:500 clamp(30px,4vw,48px) 'Playfair Display'}
+.head p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:12px}
+
+.machine-section{background:#f1ede3}
+
+.machine{
+ max-width:980px;
+ margin:auto;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:30px;
+ box-shadow:0 18px 55px #4a3b1710;
+}
+
+.machine-top{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.status{
+ font-size:10px;
+ color:#27885c;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.year{text-align:center;padding:30px 0 20px}
+.year small{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.year h2{font:600 clamp(65px,10vw,100px) 'Playfair Display';color:var(--gold)}
+.year p{font-size:12px;color:var(--muted)}
+
+input[type=range]{
+ width:100%;
+ accent-color:var(--gold);
+ cursor:pointer;
+}
+
+.range-labels{
+ display:flex;
+ justify-content:space-between;
+ font-size:10px;
+ color:var(--muted);
+ margin-top:9px;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:25px;
+}
+
+.control{
+ padding:12px 15px;
+ background:#f5f1e8;
+ border:1px solid var(--line);
+ border-radius:4px;
+ font-size:10px;
+ font-weight:800;
+}
+
+.control:hover{background:var(--gold);color:white}
+
+.machine-note{
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:18px;
+}
+
+.destination-image{
+ width:100%;
+ height:250px;
+ object-fit:cover;
+ border-radius:10px;
+ margin-top:20px;
+ transition:.4s;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:10px;
+ overflow:hidden;
+ transition:.4s;
+ cursor:pointer;
+}
+
+.card:hover{
+ transform:translateY(-8px);
+ box-shadow:0 18px 45px #33240f20;
+}
+
+.card-image{height:205px;overflow:hidden;position:relative}
+.card-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.7s;
+}
+.card:hover img{transform:scale(1.07)}
+
+.pill{
+ position:absolute;
+ left:15px;
+ top:15px;
+ background:#fffE;
+ padding:7px 10px;
+ border-radius:30px;
+ font-size:9px;
+ font-weight:800;
+}
+
+.card-body{padding:21px}
+.card-body small{
+ color:var(--gold);
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.card-body h3{
+ font:600 22px 'Playfair Display';
+ margin:9px 0;
+}
+.card-body p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.8;
+}
+.more{
+ display:inline-block;
+ margin-top:15px;
+ color:var(--gold);
+ font-size:10px;
+ font-weight:800;
+}
+
+.dark-section{background:var(--dark);color:white}
+.dark-section .head p{color:#b9b4a8}
+
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.feature{
+ border:1px solid #ffffff25;
+ border-radius:9px;
+ padding:25px 18px;
+ text-align:center;
+ transition:.3s;
+ cursor:pointer;
+}
+
+.feature:hover{
+ border-color:var(--gold);
+ transform:translateY(-6px);
+ background:#ffffff0c;
+}
+
+.feature .emoji{font-size:32px;margin-bottom:12px}
+.feature h3{font:600 18px 'Playfair Display';margin-bottom:9px}
+.feature p{font-size:11px;line-height:1.8;color:#b9b4a8}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
+}
+
+.info{
+ padding:25px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:9px;
+}
+
+.info h3{
+ font:600 21px 'Playfair Display';
+ margin-bottom:10px;
+}
+
+.info p,.info ul{
+ font-size:12px;
+ line-height:1.85;
+ color:var(--muted);
+}
+
+.info ul{margin:12px 0 0 18px;line-height:2}
+
+.story{
+ max-width:1000px;
+ margin:auto;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:14px;
+ overflow:hidden;
+}
+
+.story-stage{
+ height:340px;
+ position:relative;
+ overflow:hidden;
+ background:#211f19;
+}
+
+.story-stage img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ opacity:.78;
+ transition:transform 8s linear;
+}
+
+.story-stage.playing img{transform:scale(1.16)}
+
+.story-overlay{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,#17150dcc,transparent 95%);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ padding:7%;
+ color:white;
+}
+
+.story-overlay small{
+ letter-spacing:4px;
+ color:var(--light);
+ font-weight:800;
+}
+
+.story-overlay h2{
+ font:500 clamp(30px,5vw,55px) 'Playfair Display';
+ max-width:600px;
+ margin:14px 0;
+}
+
+.story-overlay p{
+ max-width:520px;
+ font-size:13px;
+ line-height:1.8;
+ color:#eee;
+}
+
+.story-bottom{
+ padding:22px 25px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.story-bottom span{font-size:11px;color:var(--muted)}
+.story-bottom button:disabled{opacity:.35;cursor:not-allowed}
+
+.quiz{
+ max-width:720px;
+ margin:auto;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:28px;
+ box-shadow:0 15px 45px #4a3b1710;
+}
+
+.quiz h3{
+ font:600 23px 'Playfair Display';
+ margin:15px 0;
+}
+
+.quiz-options{display:grid;gap:9px}
+
+.quiz-option{
+ padding:13px;
+ text-align:left;
+ background:#f7f4ed;
+ border:1px solid var(--line);
+ border-radius:6px;
+ font-size:12px;
+}
+
+.quiz-option:hover{border-color:var(--gold)}
+.quiz-option.correct{background:#e5f4e9;border-color:#4caa6c}
+.quiz-option.wrong{background:#fae9e5;border-color:#d47d69}
+
+#feedback{
+ min-height:25px;
+ margin-top:15px;
+ color:var(--gold);
+ font-size:12px;
+}
+
+footer{
+ background:#171610;
+ color:white;
+ text-align:center;
+ padding:45px 8%;
+}
+
+footer h2{
+ font:800 25px 'Playfair Display';
+ letter-spacing:3px;
+}
+
+footer p{
+ font-size:11px;
+ color:#aaa493;
+ line-height:2;
+ margin-top:12px;
+}
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:#111d;
+ z-index:100;
+ display:none;
+ place-items:center;
+ padding:20px;
+ backdrop-filter:blur(8px);
+}
+
+.modal.show{display:grid}
+
+.modal-box{
+ background:white;
+ width:min(620px,100%);
+ max-height:90vh;
+ overflow:auto;
+ border-radius:12px;
+ padding:30px;
+ animation:appear .35s;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:none}
+}
+
+.modal-box img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ border-radius:8px;
+ margin:15px 0;
+}
+
+.modal-box h2{
+ font:600 30px 'Playfair Display';
+ margin:8px 0;
+}
+
+.modal-box p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.9;
+}
+
+.modal-close{
+ float:right;
+ border:0;
+ background:none;
+ font-size:27px;
+}
+
+.meta{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:16px 0;
+}
+
+.meta span{
+ background:#f4f0e6;
+ padding:8px 11px;
+ border-radius:4px;
+ font-size:10px;
+}
+
+.toast{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ background:#242219;
+ color:white;
+ padding:14px 18px;
+ border-left:3px solid var(--gold);
+ font-size:12px;
+ z-index:120;
+ transform:translateY(100px);
+ transition:.4s;
+}
+
+.toast.show{transform:none}
+
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;text-align:center}
+ .hero p{margin:20px auto}
+ .actions{justify-content:center}
+ .hero-visual{height:360px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+ nav{padding:0 5%}
+ .links{
+  display:none;
+  position:absolute;
+  top:75px;
+  left:0;
+  width:100%;
+  padding:25px;
+  background:white;
+  flex-direction:column;
+ }
+ .links.open{display:flex}
+ .menu{display:block}
+ .nav-cta{display:none}
+ .section{padding:65px 5%}
+ .grid,.feature-grid,.info-grid{grid-template-columns:1fr}
+ .hero{padding:65px 5%}
+ .machine{padding:20px}
+ .story-stage{height:390px}
+ .story-bottom{padding:18px}
+ .modal-box{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <a href="#" class="brand">TIME<span>VERSE</span>.</a>
+
+ <div class="links" id="links">
+  <a href="#home">HOME</a>
+  <a href="#machine">TIME MACHINE</a>
+  <a href="#eras">ERAS</a>
+  <a href="#society">SOCIETY</a>
+  <a href="#story">STORY MODE</a>
+  <a href="#quiz">QUIZ</a>
+ </div>
+
+ <button class="nav-cta" onclick="startTravel()">START JOURNEY</button>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+ <div>
+  <div class="eyebrow">✦ THE ULTIMATE TIME EXPERIENCE</div>
+
+  <h1>Beyond Time.<br>Beyond <em>Limits.</em></h1>
+
+  <p>
+   Travel through the past, explore the present and imagine the future.
+   Discover how people, technology, governments and civilizations evolve.
+  </p>
+
+  <div class="actions">
+   <button class="btn" onclick="scrollToSection('machine')">EXPLORE TIME</button>
+   <button class="outline" onclick="scrollToSection('eras')">DISCOVER ERAS</button>
+  </div>
+ </div>
+
+ <div class="hero-visual">
+  <div class="orbit"></div>
+
+  <img id="heroPhoto" class="hero-photo"
+   src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85"
+   alt="Time travel destination">
+
+  <div class="photo-tag tag-a">✦ EXPLORE THE UNKNOWN</div>
+  <div class="photo-tag tag-b">⌛ YOUR JOURNEY STARTS HERE</div>
+ </div>
+
+</section>
+
+<!-- TIME MACHINE -->
+
+<section class="section machine-section" id="machine">
+
+ <div class="head">
+  <div class="eyebrow">✦ INTERACTIVE TIME MACHINE</div>
+  <h2>Choose Your Destination</h2>
+  <p>Move the timeline and select a year. Your journey through time begins here.</p>
+ </div>
+
+ <div class="machine">
+
+  <div class="machine-top">
+   <h3>TIME CONTROL SYSTEM</h3>
+   <span class="status">● SYSTEM ONLINE</span>
+  </div>
+
+  <div class="year">
+   <small>SELECTED DESTINATION YEAR</small>
+   <h2 id="year">2026</h2>
+   <p id="yearDesc">The connected digital age</p>
+  </div>
+
+  <input type="range" id="slider"
+   min="1920" max="2500" value="2026" step="1">
+
+  <div class="range-labels">
+   <span>1920 · PAST</span>
+   <span>2026 · PRESENT</span>
+   <span>2500 · FUTURE</span>
+  </div>
+
+  <div class="controls">
+   <button class="control" onclick="changeYear(-100)">− 100 YEARS</button>
+   <button class="control" onclick="changeYear(-10)">− 10 YEARS</button>
+   <button class="control" onclick="updateYear(2026)">RESET</button>
+   <button class="control" onclick="changeYear(10)">+ 10 YEARS</button>
+   <button class="control" onclick="changeYear(100)">+ 100 YEARS</button>
+  </div>
+
+  <div class="controls">
+   <button class="btn" onclick="startTravel()">✦ TRAVEL TO THIS YEAR</button>
+  </div>
+
+  <p class="machine-note">
+   Photographs change with the selected year. Future destinations are creative simulations, not predictions.
+  </p>
+
+  <img id="yearPreview" class="destination-image"
+   src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85"
+   alt="Selected year preview">
+
+ </div>
+</section>
+
+<!-- ERAS -->
+
+<section class="section" id="eras">
+
+ <div class="head">
+  <div class="eyebrow">✦ EXPLORE THE TIMELINE</div>
+  <h2>Journey Through Eras</h2>
+  <p>Every era has a unique story. Discover how civilization changes over time.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="card" onclick="openDestination(1920)">
+   <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Historic architecture">
+    <span class="pill">THE PAST</span>
+   </div>
+   <div class="card-body">
+    <small>1920–1940</small>
+    <h3>The Old World</h3>
+    <p>Discover traditional cities, early transport, historic architecture and a changing world.</p>
+    <span class="more">EXPLORE ERA →</span>
+   </div>
+  </div>
+
+  <div class="card" onclick="openDestination(1960)">
+   <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85" alt="Retro city">
+    <span class="pill">TRANSFORMATION</span>
+   </div>
+   <div class="card-body">
+    <small>1950–1980</small>
+    <h3>Age of Change</h3>
+    <p>Explore industrial growth, modern infrastructure and major social transformations.</p>
+    <span class="more">EXPLORE ERA →</span>
+   </div>
+  </div>
+
+  <div class="card" onclick="openDestination(2000)">
+   <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Digital technology">
+    <span class="pill">DIGITAL AGE</span>
+   </div>
+   <div class="card-body">
+    <small>1990–2005</small>
+    <h3>Digital Revolution</h3>
+    <p>Discover computers, the early internet and global digital connections.</p>
+    <span class="more">EXPLORE ERA →</span>
+   </div>
+  </div>
+
+  <div class="card" onclick="openDestination(2026)">
+   <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Modern technology">
+    <span class="pill">MODERN AGE</span>
+   </div>
+   <div class="card-body">
+    <small>2006–2026</small>
+    <h3>Connected World</h3>
+    <p>Explore smartphones, artificial intelligence and modern technology.</p>
+    <span class="more">EXPLORE ERA →</span>
+   </div>
+  </div>
+
+  <div class="card" onclick="openDestination(2100)">
+   <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=85" alt="Future architecture">
+    <span class="pill">FUTURE</span>
+   </div>
+   <div class="card-body">
+    <small>2100</small>
+    <h3>Future Cities</h3>
+    <p>Imagine smart buildings, sustainable transport and intelligent infrastructure.</p>
+    <span class="more">EXPLORE ERA →</span>
+   </div>
+  </div>
+
+  <div class="card" onclick="openDestination(2500)">
+   <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Distant future skyline">
+    <span class="pill">THE UNKNOWN</span>
+   </div>
+   <div class="card-body">
+    <small>2200–2500</small>
+    <h3>Beyond Imagination</h3>
+    <p>A fictional vision of a distant world and its possible civilizations.</p>
+    <span class="more">EXPLORE ERA →</span>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- SOCIETY -->
+
+<section class="section dark-section" id="society">
+
+ <div class="head">
+  <div class="eyebrow">✦ HOW CIVILIZATION WORKS</div>
+  <h2>Explore the Systems of Society</h2>
+  <p>Discover the institutions and services that shape everyday life. Select any topic to learn more.</p>
+ </div>
+
+ <div class="feature-grid">
+
+  <div class="feature" onclick="showTopic('politics')">
+   <div class="emoji">🏛️</div>
+   <h3>Government & Politics</h3>
+   <p>Leadership, democracy, laws and political parties.</p>
+  </div>
+
+  <div class="feature" onclick="showTopic('transport')">
+   <div class="emoji">🚆</div>
+   <h3>Transport System</h3>
+   <p>Roads, railways, airways and future mobility.</p>
+  </div>
+
+  <div class="feature" onclick="showTopic('economy')">
+   <div class="emoji">📈</div>
+   <h3>Economy & Business</h3>
+   <p>Markets, industries, trade and employment.</p>
+  </div>
+
+  <div class="feature" onclick="showTopic('education')">
+   <div class="emoji">🎓</div>
+   <h3>Education System</h3>
+   <p>Schools, universities and digital learning.</p>
+  </div>
+
+  <div class="feature" onclick="showTopic('health')">
+   <div class="emoji">🏥</div>
+   <h3>Healthcare System</h3>
+   <p>Hospitals, doctors and public health.</p>
+  </div>
+
+  <div class="feature" onclick="showTopic('environment')">
+   <div class="emoji">🌿</div>
+   <h3>Environment</h3>
+   <p>Nature, sustainability and clean energy.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- CIVILIZATION INFORMATION -->
+
+<section class="section">
+
+ <div class="head">
+  <div class="eyebrow">✦ DETAILED KNOWLEDGE</div>
+  <h2>Inside a Civilization</h2>
+  <p>Explore the important foundations of communities and countries.</p>
+ </div>
+
+ <div class="info-grid">
+
+  <div class="info">
+   <h3>🏛️ Political Structure</h3>
+   <p>Political systems organise decision-making and public administration.</p>
+   <ul>
+    <li>Constitution and laws</li>
+    <li>Government and public departments</li>
+    <li>Political parties and elections</li>
+    <li>Courts and local administration</li>
+   </ul>
+  </div>
+
+  <div class="info">
+   <h3>🚉 Transport Network</h3>
+   <p>Transport connects people, cities and markets.</p>
+   <ul>
+    <li>Road and rail networks</li>
+    <li>Airports and aviation</li>
+    <li>Ports and waterways</li>
+    <li>Public and sustainable transport</li>
+   </ul>
+  </div>
+
+  <div class="info">
+   <h3>💼 Economic Activities</h3>
+   <p>Economic activity includes production and distribution.</p>
+   <ul>
+    <li>Agriculture and farming</li>
+    <li>Manufacturing and industries</li>
+    <li>Banking and financial services</li>
+    <li>Technology and trade</li>
+   </ul>
+  </div>
+
+  <div class="info">
+   <h3>🌍 People & Environment</h3>
+   <p>Human settlements depend on natural resources.</p>
+   <ul>
+    <li>Clean air and water</li>
+    <li>Forests and biodiversity</li>
+    <li>Renewable energy</li>
+    <li>Waste management and conservation</li>
+   </ul>
+  </div>
+
+ </div>
+</section>
+
+<!-- STORY MODE -->
+
+<section class="section" id="story">
+
+ <div class="head">
+  <div class="eyebrow">✦ AN INTERACTIVE EXPERIENCE</div>
+  <h2>Your Time Travel Story</h2>
+  <p>Follow the journey through four chapters. Use the controls to move through the story.</p>
+ </div>
+
+ <div class="story">
+
+  <div class="story-stage" id="storyStage">
+
+   <img id="storyImg"
+    src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=85"
+    alt="Story scene">
+
+   <div class="story-overlay">
+    <small id="storyStep">CHAPTER 01 · THE CALL</small>
+    <h2 id="storyTitle">A signal from another century.</h2>
+    <p id="storyText">Your time travel adventure begins.</p>
+   </div>
+
+  </div>
+
+  <div class="story-bottom">
+   <span id="storyCount">Chapter 1 of 4</span>
+
+   <div class="actions">
+    <button class="outline" id="storyPrev" onclick="prevStory()" disabled>← PREVIOUS</button>
+    <button class="btn" id="storyButton" onclick="nextStory()">▶ START THE STORY</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="section machine-section" id="quiz">
+
+ <div class="head">
+  <div class="eyebrow">✦ TEST YOUR KNOWLEDGE</div>
+  <h2>The Explorer Challenge</h2>
+  <p>Answer five questions about society, technology and civilization.</p>
+ </div>
+
+ <div class="quiz">
+
+  <div class="machine-top">
+   <span class="status" id="qCount">QUESTION 1 / 5</span>
+   <span id="score">SCORE: 0</span>
+  </div>
+
+  <h3 id="question">Loading question...</h3>
+
+  <div class="quiz-options" id="options"></div>
+
+  <p id="feedback"></p>
+
+  <button class="btn" id="next" onclick="nextQuestion()" style="display:none">
+   NEXT QUESTION →
+  </button>
+
+ </div>
+</section>
+
+<footer>
+ <h2>TIMEVERSE.</h2>
+ <p>
+  Beyond Time. Beyond Limits.<br>
+  An interactive journey through human civilization.<br>
+  Past · Present · Future
+ </p>
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+ <div class="modal-box">
+
+  <button class="modal-close" onclick="closeModal()">×</button>
+
+  <small class="eyebrow" id="mEyebrow">TIMEVERSE EXPLORER</small>
+
+  <h2 id="mTitle">Destination</h2>
+
+  <img id="mImg" src="" alt="Destination">
+
+  <p id="mText"></p>
+
+  <div class="meta" id="mMeta"></div>
+
+  <button class="btn" onclick="saveDestination()">☆ SAVE DESTINATION</button>
+
+ </div>
+</div>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script>
+
+// BASIC SETTINGS
+
+const $ = id => document.getElementById(id);
+
+let currentYear = 2026;
+let storyIndex = 0;
+let storyStarted = false;
+let qIndex = 0;
+let score = 0;
+let answered = false;
+
+function scrollToSection(id){
+ $(id).scrollIntoView({behavior:"smooth"});
+}
+
+function toggleMenu(){
+ $("links").classList.toggle("open");
+}
+
+document.querySelectorAll("#links a").forEach(a=>{
+ a.addEventListener("click",()=>$("links").classList.remove("open"));
+});
+
+// YEAR DESCRIPTIONS
+
+const descriptions = [
+ {max:1940,text:"An era of early modern transformation"},
+ {max:1960,text:"A period of rebuilding and change"},
+ {max:1990,text:"The age of industry and growing cities"},
+ {max:2005,text:"The beginning of the digital revolution"},
+ {max:2026,text:"The connected digital age"},
+ {max:2100,text:"A possible age of intelligent technology"},
+ {max:2200,text:"An imagined era of sustainable megacities"},
+ {max:2500,text:"A creative vision of distant civilization"}
+];
+
+// YEAR BASED IMAGE COLLECTION
+
+const eraImages = [
+ {
+  max:1945,
+  name:"Vintage Era",
+  url:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=85"
+ },
+ {
+  max:1985,
+  name:"Retro and Industrial Era",
+  url:"https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1400&q=85"
+ },
+ {
+  max:2005,
+  name:"Early Digital Era",
+  url:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85"
+ },
+ {
+  max:2020,
+  name:"Modern Technology Era",
+  url:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85"
+ },
+ {
+  max:2030,
+  name:"Present Day",
+  url:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85"
+ },
+ {
+  max:2150,
+  name:"Near Future",
+  url:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1400&q=85"
+ },
+ {
+  max:2500,
+  name:"Distant Future",
+  url:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
+ }
+];
+
+function getEraImage(year){
+ const era = eraImages.find(item=>year<=item.max);
+ return era ? era.url : eraImages[eraImages.length-1].url;
+}
+
+function getEraName(year){
+ const era = eraImages.find(item=>year<=item.max);
+ return era ? era.name : "Distant Future";
+}
+
+// CHANGE YEAR AND PHOTOGRAPHS
+
+function updateYear(value){
+
+ currentYear = Number(value);
+
+ $("year").textContent = currentYear;
+ $("slider").value = currentYear;
+
+ const era = descriptions.find(d=>currentYear<=d.max);
+
+ $("yearDesc").textContent =
+ era ? era.text : "An imagined future";
+
+ const image = getEraImage(currentYear);
+
+ $("heroPhoto").src = image;
+ $("yearPreview").src = image;
+ $("storyImg").src = image;
+
+ $("heroPhoto").alt = "Visual representation of " + currentYear;
+ $("yearPreview").alt = "Selected year " + currentYear;
+ $("storyImg").alt = "Time travel scene " + currentYear;
+}
+
+$("slider").addEventListener("input",function(){
+ updateYear(this.value);
+});
+
+function changeYear(amount){
+ const next = Math.max(1920,Math.min(2500,currentYear+amount));
+ updateYear(next);
+}
+
+// TIME TRAVEL
+
+function startTravel(){
+
+ const year = currentYear;
+
+ $("mEyebrow").textContent = "TIME TRAVEL DESTINATION · " + year;
+
+ $("mTitle").textContent =
+ year<=1950 ? "A Journey into the Old Era" :
+ year<=2026 ? "Welcome to the Modern Age" :
+ "A Vision of the Future";
+
+ $("mText").textContent =
+ year>2026
+ ? "This future destination is an imaginative concept. Explore possible changes in transport, technology, public services and daily life."
+ : "Explore the people, institutions, transport, culture and technology that shape this period.";
+
+ $("mImg").src = getEraImage(year);
+
+ $("mMeta").innerHTML =
+ "<span>YEAR: "+year+"</span>" +
+ "<span>"+getEraName(year)+"</span>" +
+ "<span>TIMEVERSE SIMULATION</span>";
+
+ $("modal").classList.add("show");
+}
+
+function openDestination(year){
+ updateYear(year);
+ startTravel();
+}
+
+function closeModal(){
+ $("modal").classList.remove("show");
+}
+
+// CLOSE MODAL BY CLICKING OUTSIDE OR ESCAPE
+
+$("modal").addEventListener("click",function(e){
+ if(e.target===this) closeModal();
+});
+
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape") closeModal();
+});
+
+// SOCIETY TOPICS
+
+const topics = {
+
+ politics:{
+  title:"Government & Political System",
+  img:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1100&q=85",
+  text:"A political system is the set of institutions and processes through which a society makes collective decisions. In a democracy, citizens can participate through elections, public debate and civic activity.",
+  items:[
+   "Government: carries out public administration and policy.",
+   "Parliament or legislature: debates and makes laws.",
+   "Political parties: organise people around political ideas.",
+   "Elections: allow eligible citizens to choose representatives.",
+   "Courts and constitution: help interpret laws.",
+   "Local government: manages community-level services."
+  ]
+ },
+
+ transport:{
+  title:"Transport System",
+  img:"https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1100&q=85",
+  text:"Transport moves people and goods between places. A strong transport network supports education, jobs, trade, tourism and emergency services.",
+  items:[
+   "Roadways: cars, buses, trucks and bicycles.",
+   "Railways: passenger trains and freight services.",
+   "Metro: high-capacity urban travel.",
+   "Airways: connect distant cities quickly.",
+   "Waterways: ships and ports carry goods.",
+   "Future concepts: cleaner electric mobility."
+  ]
+ },
+
+ economy:{
+  title:"Economy & Business",
+  img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85",
+  text:"An economy describes how people produce, exchange and use goods and services. It includes households, businesses, workers, markets and public institutions.",
+  items:[
+   "Agriculture: produces food and raw materials.",
+   "Industry: manufactures products.",
+   "Services: education, healthcare, banking and tourism.",
+   "Markets: connect buyers and sellers.",
+   "Banking: supports saving and payments.",
+   "Trade: exchange of goods and services."
+  ]
+ },
+
+ education:{
+  title:"Education System",
+  img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=85",
+  text:"Education helps people gain knowledge, skills and confidence. Schools, colleges, universities, libraries and online platforms all support learning.",
+  items:[
+   "Early learning builds foundational skills.",
+   "Schools teach languages, mathematics and science.",
+   "Colleges offer advanced study.",
+   "Vocational education develops practical skills.",
+   "Libraries provide books and information.",
+   "Digital learning expands access to education."
+  ]
+ },
+
+ health:{
+  title:"Healthcare System",
+  img:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
+  text:"Healthcare systems work to protect and improve people's health through prevention, diagnosis, treatment and rehabilitation.",
+  items:[
+   "Primary care: first point of contact.",
+   "Hospitals: provide specialist treatment.",
+   "Public health: supports vaccination and prevention.",
+   "Medical research: develops better treatments.",
+   "Health workers: doctors, nurses and technicians.",
+   "Emergency services: respond to urgent situations."
+  ]
+ },
+
+ environment:{
+  title:"Environment & Sustainability",
+  img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1100&q=85",
+  text:"The environment includes air, water, land, plants, animals and the relationships between them. Sustainable development aims to protect resources for future generations.",
+  items:[
+   "Forests support biodiversity.",
+   "Clean water is essential for people and nature.",
+   "Renewable energy includes solar and wind power.",
+   "Waste reduction supports cleaner communities.",
+   "Climate action includes emissions reduction.",
+   "Conservation protects habitats and wildlife."
+  ]
+ }
+
+};
+
+function showTopic(key){
+
+ const d = topics[key];
+
+ $("mEyebrow").textContent = "SOCIETY EXPLORER";
+ $("mTitle").textContent = d.title;
+ $("mImg").src = d.img;
+ $("mText").textContent = d.text;
+
+ $("mMeta").innerHTML =
+ d.items.map(item=>"<span>"+item+"</span>").join("");
+
+ $("modal").classList.add("show");
+}
+
+// STORY MODE
+
+const scenes = [
+
+ {
+  step:"CHAPTER 01 · THE CALL",
+  title:"A signal from another century.",
+  text:"Late at night, your time machine begins to glow. A mysterious signal appears on the control screen. It is asking you to choose a destination.",
+  year:2026
+ },
+
+ {
+  step:"CHAPTER 02 · THE OLD ERA",
+  title:"Stepping into historic architecture.",
+  text:"The portal opens onto an old-world era. Traditional stonework, classic streets and slower rhythms surround you as history comes alive.",
+  year:1920
+ },
+
+ {
+  step:"CHAPTER 03 · THE DISCOVERY",
+  title:"Every age has its own rhythm.",
+  text:"You explore streets, transport, public spaces and the systems that shape everyday life. The past explains the present, while the future invites new questions.",
+  year:2000
+ },
+
+ {
+  step:"CHAPTER 04 · THE CHOICE",
+  title:"Your next chapter is unwritten.",
+  text:"The time machine powers up again. You can return home, visit another year or explore a new part of civilization. The journey is yours to continue.",
+  year:2100
+ }
+
+];
+
+function renderStory(){
+
+ const s = scenes[storyIndex];
+
+ $("storyStep").textContent = s.step;
+ $("storyTitle").textContent = s.title;
+ $("storyText").textContent = s.text;
+ $("storyImg").src = getEraImage(s.year);
+
+ $("storyCount").textContent =
+ "Chapter "+(storyIndex+1)+" of "+scenes.length;
+
+ $("storyStage").classList.toggle("playing",storyStarted);
+
+ $("storyPrev").disabled = storyIndex===0;
+
+ $("storyButton").textContent =
+ !storyStarted ? "▶ START THE STORY" :
+ storyIndex===scenes.length-1 ? "↻ RESTART STORY" :
+ "NEXT CHAPTER →";
+}
+
+function nextStory(){
+
+ if(!storyStarted){
+  storyStarted=true;
+  storyIndex=0;
+ }
+ else if(storyIndex===scenes.length-1){
+  storyIndex=0;
+  storyStarted=false;
+ }
+ else{
+  storyIndex++;
+ }
+
+ renderStory();
+}
+
+function prevStory(){
+
+ if(storyIndex>0){
+  storyIndex--;
+  storyStarted=true;
+  renderStory();
+ }
+}
+
+// QUIZ
+
+const questions = [
+
+ {
+  q:"Which institution usually makes laws in a parliamentary democracy?",
+  o:["Legislature / Parliament","Hospital","Railway station","Museum"],
+  a:0,
+  i:"A legislature or parliament debates and passes laws."
+ },
+
+ {
+  q:"What is sustainable development mainly focused on?",
+  o:[
+   "Using resources without limit",
+   "Meeting present needs without harming future generations",
+   "Stopping all city growth",
+   "Replacing all public transport"
+  ],
+  a:1,
+  i:"Sustainable development balances today's needs with future needs."
+ },
+
+ {
+  q:"Which sector includes farming, fishing, and raw materials?",
+  o:["Primary / Agriculture","Digital media","Banking","Aviation"],
+  a:0,
+  i:"Agriculture and natural resource extraction form the primary sector."
+ },
+
+ {
+  q:"What does public health primarily aim to protect?",
+  o:[
+   "Stock market prices",
+   "Community health, prevention, and sanitation",
+   "Highway toll rates",
+   "Museum ticket sales"
+  ],
+  a:1,
+  i:"Public health focuses on disease prevention and community well-being."
+ },
+
+ {
+  q:"Why are transport networks vital to a civilization?",
+  o:[
+   "They only serve tourists",
+   "They connect people, goods, markets, and services",
+   "They replace schools",
+   "They stop urban growth"
+  ],
+  a:1,
+  i:"Transport links communities, trade, education and daily mobility."
+ }
+
+];
+
+function renderQuestion(){
+
+ const item = questions[qIndex];
+
+ answered = false;
+
+ $("qCount").textContent =
+ "QUESTION "+(qIndex+1)+" / "+questions.length;
+
+ $("question").textContent = item.q;
+ $("feedback").textContent = "";
+ $("next").style.display = "none";
+ $("options").innerHTML = "";
+
+ item.o.forEach((opt,idx)=>{
+
+  const btn = document.createElement("button");
+
+  btn.className = "quiz-option";
+  btn.textContent = opt;
+
+  btn.onclick = ()=>selectAnswer(idx,btn);
+
+  $("options").appendChild(btn);
+
+ });
+}
+
+function selectAnswer(idx,btn){
+
+ if(answered)return;
+
+ answered=true;
+
+ const item = questions[qIndex];
+
+ const allBtns = $("options").querySelectorAll(".quiz-option");
+
+ if(idx===item.a){
+
+  btn.classList.add("correct");
+  score++;
+
+  $("score").textContent = "SCORE: "+score;
+
+  $("feedback").textContent = "Correct! "+item.i;
+
+ }else{
+
+  btn.classList.add("wrong");
+  allBtns[item.a].classList.add("correct");
+
+  $("feedback").textContent = "Not quite. "+item.i;
+
+ }
+
+ $("next").style.display = "inline-block";
+
+ $("next").textContent =
+ qIndex===questions.length-1 ?
+ "RESTART QUIZ ↻" :
+ "NEXT QUESTION →";
+}
+
+function nextQuestion(){
+
+ if(qIndex===questions.length-1){
+
+  alert("Quiz completed! Your score: "+score+"/"+questions.length);
+
+  qIndex=0;
+  score=0;
+
+  $("score").textContent="SCORE: 0";
+
+ }else{
+
+  qIndex++;
+
+ }
+
+ renderQuestion();
+}
+
+// SAVE DESTINATION
+
+function showToast(msg){
+
+ const t = $("toast");
+
+ t.textContent = msg;
+ t.classList.add("show");
+
+ setTimeout(()=>t.classList.remove("show"),2400);
+}
+
+function saveDestination(){
+
+ const destination = {
+  year:currentYear,
+  title:$("mTitle").textContent
+ };
+
+ let saved = JSON.parse(localStorage.getItem("timeverseSaved") || "[]");
+
+ saved.push(destination);
+
+ localStorage.setItem("timeverseSaved",JSON.stringify(saved));
+
+ showToast("Saved "+destination.title+" ("+currentYear+")");
+}
+
+// INITIALIZE
+
+updateYear(2026);
+renderStory();
+renderQuestion();
+
+</script>
+
+</body>
+</html>
